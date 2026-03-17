@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>臨床研究與資料庫分析需求問卷</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        p.description {
+            color: #555;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 25px;
+            background-color: #fdfdfd;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        label.question-title {
+            display: block;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+        input[type="text"], input[type="email"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: inherit;
+            margin-top: 5px;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .option-group label {
+            font-weight: normal;
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .inline-input {
+            width: auto !important;
+            display: inline-block !important;
+            margin-left: 10px;
+            border-bottom: 1px solid #ccc !important;
+            border: none;
+            border-radius: 0;
+            padding: 2px 5px !important;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        .btn-secondary {
+            background-color: #95a5a6;
+        }
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        #step2, #success-message {
+            display: none;
+        }
+        .progress {
+            text-align: right;
+            color: #7f8c8d;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .privacy-note {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-top: 25px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="step1">
+        <div class="progress">進度：1 / 2</div>
+        <h2>📝 臨床研究與資料庫分析需求評估</h2>
+        <p class="description">您好：<br>感謝您撥冗填寫此份問卷。為了更精準地了解您的臨床研究需求，並提供最適合的資料庫分析方案，請您根據目前的規劃回答以下問題。本問卷僅供內部評估使用，請安心填寫。</p>
+
+        <div class="form-group">
+            <label class="question-title">1. 您有興趣的主題是？ [複選]</label>
+            <div class="option-group">
+                <label><input type="checkbox" name="q1"> 心血管疾病、內分泌（DM、肥胖）、腎臟科、泌尿科、腸胃科</label>
+                <label><input type="checkbox" name="q1"> 精神科、神經科、眼部相關疾病</label>
+                <label><input type="checkbox" name="q1"> 肌肉、骨骼與皮膚</label>
+                <label><input type="checkbox" name="q1"> 癌症、感染、自體免疫疾病、外科與胸腔科</label>
+                <label><input type="checkbox" name="q1"> 特殊族群（老年人口、懷孕婦女、慢性腎臟病、小兒、多重用藥族群）</label>
+                <label><input type="checkbox" name="q1"> 其他：<input type="text" class="inline-input" placeholder="請填寫"></label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="question-title">2. 您的臨床題目為何？ [簡答]</label>
+            <textarea placeholder="請簡述您的研究方向或具體題目（例如：探討某藥物對特定族群的預後影響）"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label class="question-title">3. 您的目標是？ [複選]</label>
+            <div class="option-group">
+                <label><input type="checkbox" name="q3"> 發表期刊論文</label>
+                <label><input type="checkbox" name="q3"> 個人升等</label>
+                <label><input type="checkbox" name="q3"> 解決臨床議題</label>
+                <label><input type="checkbox" name="q3"> 其他：<input type="text" class="inline-input" placeholder="請填寫"></label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="question-title">4. 您想進行的分析為？ [複選]</label>
+            <div class="option-group">
+                <label><input type="checkbox" name="q4"> 描述性統計（評估族群基本特徵）</label>
+                <label><input type="checkbox" name="q4"> 推論性統計（找出風險因子、評估介入效果）</label>
+                <label><input type="checkbox" name="q4"> 尚未確定，需要專業建議</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="question-title">5. 您是否有資料庫分析相關經驗？ [單選]</label>
+            <div class="option-group">
+                <label><input type="radio" name="q5"> 是，具備豐富分析經驗</label>
+                <label><input type="radio" name="q5"> 是，有基礎概念與了解</label>
+                <label><input type="radio" name="q5"> 否，尚無相關經驗</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="question-title">6. 您預計想使用的資料庫為何？ [複選]</label>
+            <div class="option-group">
+                <label><input type="checkbox" name="q6"> 自行收案</label>
+                <label><input type="checkbox" name="q6"> 院內資料庫</label>
+                <label><input type="checkbox" name="q6"> 健保資料庫（預估分析時間：6個月）</label>
+                <label><input type="checkbox" name="q6"> TriNetX（預估分析時間：2個月）</label>
+                <label><input type="checkbox" name="q6"> 尚未決定，需進一步評估</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="question-title">7. 此專案是否具備經費贊助？ [單選]</label>
+            <div class="option-group">
+                <label><input type="radio" name="q7"> 是，已有明確經費贊助</label>
+                <label><input type="radio" name="q7"> 否，目前無經費贊助</label>
+                <label><input type="radio" name="q7"> 申請中 / 規劃中</label>
+            </div>
+        </div>
+
+        <div class="btn-container" style="justify-content: flex-end;">
+            <button class="btn" onclick="nextStep()">下一步 ➔</button>
+        </div>
+    </div>
+
+    <div id="step2">
+        <div class="progress">進度：2 / 2</div>
+        <h2>👤 基本聯絡資訊</h2>
+        <p class="description">為了後續能針對您的需求提供最精準的建議與協助，請留下您的聯絡方式：</p>
+
+        <div class="form-group">
+            <label class="question-title">8. 您的姓名：</label>
+            <input type="text" placeholder="請輸入姓名">
+        </div>
+
+        <div class="form-group">
+            <label class="question-title">9. 服務單位 / 醫療院所：</label>
+            <input type="text" placeholder="例如：ＯＯ醫院、ＯＯ大學">
+        </div>
+
+        <div class="form-group">
+            <label class="question-title">10. 所屬科別 / 部門：</label>
+            <input type="text" placeholder="請輸入科別">
+        </div>
+
+        <div class="form-group">
+            <label class="question-title">11. 您的職稱： [單選]</label>
+            <div class="option-group">
+                <label><input type="radio" name="q11"> 主治醫師</label>
+                <label><input type="radio" name="q11"> 住院醫師</label>
+                <label><input type="radio" name="q11"> 研究員 / 博士後研究</label>
+                <label><input type="radio" name="q11"> 其他：<input type="text" class="inline-input" placeholder="請填寫"></label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="question-title">12. 聯絡信箱 (Email)：</label>
+            <input type="email" placeholder="建議留下您最常收信的信箱">
+        </div>
+
+        <div class="form-group">
+            <label class="question-title">13. 聯絡電話 / 手機（選填）：</label>
+            <input type="text" placeholder="請輸入聯絡電話">
+        </div>
+
+        <div class="privacy-note">
+            🔒 個人資料保護聲明：<br>
+            本問卷所收集之個人資料及研究構想，僅供內部團隊評估與聯繫使用，絕不外流或作其他商業用途，請您安心填寫。
+        </div>
+
+        <div class="btn-container">
+            <button class="btn btn-secondary" onclick="prevStep()">❮ 上一步</button>
+            <button class="btn" onclick="submitForm()">送出評估表單 ✔</button>
+        </div>
+    </div>
+
+    <div id="success-message" style="text-align: center; padding: 50px 0;">
+        <h2 style="border: none; color: #27ae60; font-size: 32px;">🎉 送出成功！</h2>
+        <p style="font-size: 18px; color: #555;">感謝您的填寫，我們的專業團隊會盡快與您聯繫。</p>
+    </div>
+</div>
+
+<script>
+    function nextStep() {
+        document.getElementById('step1').style.display = 'none';
+        document.getElementById('step2').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevStep() {
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('step1').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function submitForm() {
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('success-message').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
